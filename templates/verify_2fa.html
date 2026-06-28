@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Two-Factor Authentication</h2>
+<p>This step appears only if you have enabled optional 2FA for your account.</p>
+<p>Enter the 6-digit OTP sent to your email to complete login.</p>
+<form method="POST" action="{{ url_for('verify_2fa') }}">
+    <input type="text" name="token" placeholder="6-digit OTP" required pattern="\d{6}" autocomplete="off" autofocus>
+    <button type="submit">Verify</button>
+</form>
+<p style="margin-top: 15px;"><a href="{{ url_for('login') }}">Back to Login</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Login</h2>
+<p>Enter your username and password to sign in.</p>
+<p>If your account has optional 2FA enabled, you will be redirected to a second verification step.</p>
+<form method="POST" action="{{ url_for('login') }}">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+<p style="margin-top: 20px;">Need an account? <a href="{{ url_for('register') }}">Register</a></p>
+{% endblock %}

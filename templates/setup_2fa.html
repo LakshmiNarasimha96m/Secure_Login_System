@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Optional 2FA Setup</h2>
+<p>This step adds Gmail/email OTP verification to your account. It is optional but strongly recommended.</p>
+{% if needs_email %}
+<div style="text-align:left; padding: 22px; border: 1px solid #ddd; border-radius: 10px; background: #f9fafb;">
+    <p style="margin-top: 0;">Enter the Gmail/email address where you want to receive OTP codes.</p>
+</div>
+<form method="POST" action="{{ url_for('setup_2fa') }}" style="margin-top: 20px; text-align:left;">
+    <input type="hidden" name="form_name" value="email">
+    <input type="email" name="email" placeholder="yourname@gmail.com" required autocomplete="email" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;">
+    <button type="submit" style="width: 100%; padding: 12px; border:none; border-radius: 6px; background:#007bff; color:white; font-size:1rem; cursor:pointer;">Save Email & Send OTP</button>
+</form>
+{% else %}
+<div style="text-align:left; padding: 22px; border: 1px solid #ddd; border-radius: 10px; background: #f9fafb;">
+    <ol style="padding-left: 20px; margin: 0;">
+        <li>Check the inbox for {{ masked_email }}.</li>
+        <li>Open the email with the subject "Your 2FA Setup Code".</li>
+        <li>Enter the 6-digit OTP below within 10 minutes to enable 2FA.</li>
+    </ol>
+    <p style="margin-top: 20px;">After setup, every login will send a fresh OTP to this email address.</p>
+</div>
+<form method="POST" action="{{ url_for('setup_2fa') }}" style="margin-top: 20px; text-align:left;">
+    <input type="text" name="token" placeholder="6-digit OTP" required pattern="\d{6}" autocomplete="off" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem;">
+    <button type="submit" style="width: 100%; padding: 12px; border:none; border-radius: 6px; background:#007bff; color:white; font-size:1rem; cursor:pointer;">Verify & Enable 2FA</button>
+</form>
+<p style="margin-top: 18px; text-align:center;"><a href="{{ url_for('setup_2fa') }}">Send a new setup OTP</a></p>
+{% endif %}
+<p style="margin-top: 10px; text-align:center;"><a href="{{ url_for('dashboard') }}">Skip 2FA and return to Dashboard</a></p>
+{% endblock %}
